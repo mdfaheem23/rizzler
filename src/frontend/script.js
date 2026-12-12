@@ -1,14 +1,28 @@
 button = document.querySelector(".button")
 input = document.querySelector('.searchbar')
 answer = document.querySelector('.response')
-const randomuuid = crypto.randomUUID()
+
+function generateUUID() {
+    if (typeof crypto !== "undefined" && crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+    return Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+
+const randomuuid = generateUUID();
+
+const BASE_URL =
+    (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+        ? "http://127.0.0.1:8000"
+        : "/api";
+
 sendMessage = async(e)=>{
     e.preventDefault()
     const message = input.value;
     input.value = ""
     answer.textContent = "Thinking . . ."
     try{
-    const response = await fetch("http://127.0.0.1:8000/hello",{
+    const response = await fetch(`${BASE_URL}/hello`,{
         method:"POST",
         headers:{
             "Content-Type":"application/json"
@@ -22,7 +36,7 @@ sendMessage = async(e)=>{
     answer.textContent = data.message;
     }
     catch(error){
-        response.textContent = "INternal Error"
+        answer.textContent = "Internal Error"
     }
 };
 

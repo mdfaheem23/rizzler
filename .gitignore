@@ -5,3 +5,6 @@ __pycache__/
 chroma/
 chroma_db/
 .DS_Store
+documents/*.pdf
+documents/*.docx
+

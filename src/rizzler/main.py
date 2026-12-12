@@ -1,11 +1,14 @@
+from pathlib import Path
 import rizzler.rag as rag
 import rizzler.main as main
 
+BASE_DIR = Path(__file__).resolve().parents[2]
+
 embd_vector = rag.EmbeddingVector()
-vectordb = rag.VectorDB("pdf_documents", "/Users/mohammedfaheemk/Rizzler/chroma_db")
+vectordb = rag.VectorDB("pdf_documents", str(BASE_DIR / "chroma_db"))
 collection = vectordb.initialize_store()
 if collection.count() == 0:
-    data = rag.process("./documents")
+    data = rag.process(str(BASE_DIR / "documents"))
     chunk = rag.chunks(data)
     texts = [doc.page_content for doc in chunk]
     embeddings = embd_vector.addition(texts)

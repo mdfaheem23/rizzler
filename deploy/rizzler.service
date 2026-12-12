@@ -1,0 +1,14 @@
+[Unit]
+Description=Rizzler FastAPI backend
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/rizzler/src
+EnvironmentFile=/home/ubuntu/rizzler/.env
+ExecStart=/home/ubuntu/.local/bin/uv run uvicorn backend.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
