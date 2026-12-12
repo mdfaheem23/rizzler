@@ -1,0 +1,53 @@
+*{
+    margin:0;
+    padding:0;
+    background-color: black;
+}
+
+html,body{
+        height: 100%;
+    width:100%;
+}
+
+body{
+    display:flex;
+    place-items:center;
+}
+.box{
+    height:42rem;
+    width:95%;
+    display:flex;
+    justify-content: center;
+    align-items: end;
+    margin-bottom:5rem;
+    
+}
+
+.searchbar{
+    width:75%;
+    align-items: end;
+    align-self: end;
+    border-radius: 10px;
+    height:50px;
+    text-align: start;
+    color:white;
+    font-size: 1rem;
+    padding:1rem 1rem;
+    margin:2rem;
+    position:relative;
+    left:5rem;
+}
+
+.response{
+    position:absolute;
+    bottom:34rem;
+    left:2rem;
+    height:5rem;
+    width:91%;
+    color:white; 
+}
+
+.button{
+    position:relative;
+    left:4rem;
+}
